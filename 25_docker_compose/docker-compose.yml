@@ -1,0 +1,45 @@
+# Лабораторная работа: Web (Flask) + PostgreSQL в Docker Compose.
+# Запуск одной командой: docker compose up -d --build
+# Страница приложения:    http://localhost:8080
+
+services:
+  # Веб-сервис: образ собирается из web/Dockerfile, внутри контейнера слушает порт 5000.
+  web:
+    build: ./web                    # путь к каталогу с Dockerfile
+    ports:
+      - "8080:5000"                 # порт хоста : порт контейнера
+    environment:                    # параметры подключения к БД (совпадают с настройками db)
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: labdb
+      DB_USER: labuser
+      DB_PASSWORD: labpass
+    depends_on:
+      db:
+        condition: service_healthy  # web стартует только после готовности БД
+    networks:
+      - labnet
+
+  # База данных: официальный образ PostgreSQL, настраивается через переменные окружения.
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: labdb            # база создаётся при первом запуске
+      POSTGRES_USER: labuser
+      POSTGRES_PASSWORD: labpass
+    volumes:
+      - db_data:/var/lib/postgresql/data  # данные БД хранятся в именованном томе
+    healthcheck:                    # проверка готовности БД для depends_on
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U labuser -d labdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - labnet
+
+volumes:
+  db_data:
+
+networks:
+  labnet:
+    driver: bridge
