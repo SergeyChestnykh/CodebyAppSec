@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Чат — AppSec Stand{% endblock %}
+
+{% block body_class %}chat-page{% endblock %}
+
+{% block content %}
+
+<div class="chat">
+
+    <header class="chat-header">
+        Чат
+    </header>
+
+    <main class="messages">
+
+        {% if session.get('messages') %}
+
+        {% for message in session.get('messages') %}
+
+        <div class="message
+                    {% if message.user == username %}
+                        outgoing
+                    {% else %}
+                        incoming
+                    {% endif %}
+                ">
+
+            <div>
+                {{ message.text|safe }}
+            </div>
+
+            <div class="message-meta">
+                {{ message.user }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="status">
+            Сообщений пока нет
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <form
+            class="composer"
+            method="POST"
+            action="{{ url_for('send') }}"
+    >
+
+        <input
+                class="message-input"
+                type="text"
+                name="message"
+                placeholder="Введите сообщение..."
+                autocomplete="off"
+                required
+        >
+
+        <button
+                class="send-button"
+                type="submit"
+                aria-label="Отправить сообщение"
+        >
+            ➤
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

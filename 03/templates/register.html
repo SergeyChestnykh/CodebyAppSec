@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — AppSec Stand{% endblock %}
+
+{% block body_class %}register-page{% endblock %}
+
+{% block content %}
+
+<div class="register">
+
+    <div class="logo">
+        <span class="logo-chat">Chat</span><span class="logo-app">App</span>
+    </div>
+
+    <div class="subtitle">
+        Общайтесь с друзьями и коллегами
+    </div>
+
+    <div class="card">
+
+        <h1>Создайте аккаунт</h1>
+
+        <div class="description">
+            Зарегистрируйтесь, чтобы начать общаться
+        </div>
+
+        <form method="POST" action="/register">
+
+            <div class="form-group">
+                <label for="username">Логин</label>
+                <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Введите логин"
+                        autocomplete="username"
+                        required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Введите email"
+                        autocomplete="email"
+                        required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Введите пароль"
+                        autocomplete="new-password"
+                        required
+                >
+            </div>
+
+            <button type="submit">
+                Зарегистрироваться
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Уже есть аккаунт?
+            <a href="/login">Войти</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 ChatApp
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Регистрация — Уязвимый пример</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    function showWelcome(name) {
+      // Пример опасного кода — вставляем текст в HTML как есть
+      document.getElementById('welcome').innerHTML = "Привет, " + name + "!";
+    }
+  </script>
+</head>
+<body>
+  <h1>Регистрация</h1>
+
+  <!-- Ошибка: метод GET, пароль окажется в адресе -->
+  <form id="regForm" action="/register" method="get">
+    <label for="username">Имя пользователя</label><br>
+    <input id="username" name="username"><br>
+
+    <label for="email">Email</label><br>
+    <input id="email" name="email"><br>
+
+    <label for="password">Пароль</label><br>
+    <input id="password" name="password"><br>
+
+    <!-- Ошибка: скрытое поле с ролью -->
+    <input type="hidden" name="is_admin" value="true">
+
+    <!-- Ошибка: нет CSRF токена -->
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+  <div id="welcome"></div>
+
+  <script>
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+      var u = document.getElementById('username').value || '';
+      if (u.length < 3) {
+        alert('Имя слишком короткое');
+        e.preventDefault();
+      } else {
+        // Небезопасный вывод
+        showWelcome(u);
+      }
+    });
+  </script>
+</body>
+</html>
