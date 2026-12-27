@@ -1,0 +1,15 @@
+rules:
+  - id: py-sql-string-like
+    languages:
+      - python
+    message: "Potentially unsafe SQL string like injection"
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          def $FUNC(..., $PARAM, ...):
+            ...
+      - pattern: |
+          $QUERY = $PREFIX + $PARAM + $SUFFIX
+      - metavariable-regex:
+          metavariable: $PREFIX
+          regex: (?i).*LIKE.*

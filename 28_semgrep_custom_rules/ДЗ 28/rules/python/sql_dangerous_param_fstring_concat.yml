@@ -1,0 +1,12 @@
+rules:
+  - id: py-sql-fstring-concat
+    languages:
+      - python
+    message: "Potentially unsafe SQL fstring concatenation"
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          def $FUNC(..., $PARAM, ...):
+            ...
+      - pattern: |
+          $QUERY = f"...{$PARAM}..."

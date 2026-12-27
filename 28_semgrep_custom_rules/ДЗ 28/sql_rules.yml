@@ -1,0 +1,45 @@
+rules:
+  - id: py-sql-string-concat
+    languages:
+      - python
+    message: "Potentially unsafe SQL string concatenation"
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          def $FUNC(..., $PARAM, ...):
+            ...
+      - pattern-either:
+          - pattern: |
+              $QUERY = $SQL + $PARAM
+          - pattern: |
+              $QUERY = $SQL + $PARAM + ...
+      - metavariable-regex:
+          metavariable: $SQL
+          regex: (?i).*SELECT.*
+
+  - id: py-sql-fstring-concat
+    languages:
+      - python
+    message: "Potentially unsafe SQL fstring concatenation"
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          def $FUNC(..., $PARAM, ...):
+            ...
+      - pattern: |
+          $QUERY = f"...{$PARAM}..."
+
+  - id: py-sql-string-like
+    languages:
+      - python
+    message: "Potentially unsafe SQL string like injection"
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          def $FUNC(..., $PARAM, ...):
+            ...
+      - pattern: |
+          $QUERY = $PREFIX + $PARAM + $SUFFIX
+      - metavariable-regex:
+          metavariable: $PREFIX
+          regex: (?i).*LIKE.*

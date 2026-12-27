@@ -1,0 +1,18 @@
+rules:
+  - id: py-sql-string-concat
+    languages:
+      - python
+    message: "Potentially unsafe SQL string concatenation"
+    severity: ERROR
+    patterns:
+      - pattern-inside: |
+          def $FUNC(..., $PARAM, ...):
+            ...
+      - pattern-either:
+          - pattern: |
+              $QUERY = $SQL + $PARAM
+          - pattern: |
+              $QUERY = $SQL + $PARAM + ...
+      - metavariable-regex:
+          metavariable: $SQL
+          regex: (?i).*SELECT.*
